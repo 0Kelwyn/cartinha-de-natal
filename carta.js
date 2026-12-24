@@ -25,5 +25,5 @@ const FINAL = { foto: "Meu maior presente é você", amor: "Te amo de múltiplos
   pronto: "Pronto, tá abençoada 🙌" };
 // ====== MÚSICAS (YouTube): vídeo e segundo em que começa ======
 // "arquivo" só é usado quando o jogo é aberto no seu computador; a pasta musicas/ não vai para o site
-const MUSICA  = { arquivo: "musicas/01.mp3", video: "TDVlDUAIz5k", reserva: ["8Gl9h5FZdxk"], inicio: 14 };
-const MUSICA2 = { arquivo: "musicas/02.mp3", video: "Bx_SVWnK_Ro", reserva: ["YWc4UD8xU5o", "KAFnkKl9whY"], inicio: 5, isYou: 45.5 };
+const MUSICA  = { arquivo: "musicas/01.mp4", video: "TDVlDUAIz5k", reserva: ["8Gl9h5FZdxk"], inicio: 14 };
+const MUSICA2 = { arquivo: "musicas/02.mp4", video: "Bx_SVWnK_Ro", reserva: ["YWc4UD8xU5o", "KAFnkKl9whY"], inicio: 5, isYou: 45.5 };
