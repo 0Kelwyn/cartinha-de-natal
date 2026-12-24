@@ -1,12 +1,15 @@
-// Frases que aparecem no céu. "t" é o segundo da música em que cada uma entra.
-// Preencha "en" (linha de cima) e "pt" (linha de baixo). Se deixar "en" vazio, só a de baixo aparece.
 const LEGENDA = [
-  { t:  6.2, en: "", pt: "Nosso primeiro Natal juntos..." },
-  { t: 12.6, en: "", pt: "...mesmo com tanta estrada entre a gente" },
-  { t: 17.2, en: "", pt: "Sinto falta do seu carinho na minha barba" },
-  { t: 24.3, en: "", pt: "do seu cheiro, do seu abraço" },
-  { t: 28.5, en: "", pt: "da nossa eterna comédia romântica" },
-  { t: 33.2, en: "", pt: "Se vc está feliz, eu estou feliz²" },
-  { t: 38.7, en: "All I Want for Christmas...", pt: "Tudo que eu quero de Natal..." },
-  { t: 45.5, en: "Is You", pt: "é você" }
+  { t: 1.1,  en: "I don't want a lot for Christmas",  pt: "Eu não quero muito nesse Natal" },
+  { t: 4.2,  en: "There is just one thing I need",  pt: "Só tem uma coisa que eu preciso" },
+  { t: 7.2,  en: "(And I) don't care about the presents",  pt: "(E eu) não me importo com os presentes" },
+  { t: 9.0,  en: "Underneath the Christmas tree",  pt: "Que estão embaixo da árvore de Natal" },
+  { t: 10.8, en: "I don't need to hang my stocking",  pt: "Eu não preciso pendurar a minha meia" },
+  { t: 14.0, en: "There upon the fireplace",  pt: "Lá em cima da lareira" },
+  { t: 17.3, en: "Santa Claus won't make me happy",  pt: "Papai Noel não vai me fazer feliz" },
+  { t: 20.7, en: "frase 8 em inglês",  pt: "frase 8 em português" },
+  { t: 23.5, en: "frase 9 em inglês",  pt: "frase 9 em português" },
+  { t: 26.7, en: "frase 10 em inglês", pt: "frase 10 em português" },
+  { t: 29.9, en: "frase 11 em inglês", pt: "frase 11 em português" },
+  { t: 33.4, en: "frase 12 em inglês", pt: "frase 12 em português" },
+  { t: 36.3, en: "frase 13 em inglês", pt: "frase 13 em português" }
 ];
