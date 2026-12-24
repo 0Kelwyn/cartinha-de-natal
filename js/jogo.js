@@ -99,7 +99,7 @@ const Yt={ yp:null,yok:false,tocando:false,quer:false,erro:false,m:MUSICA,v:MUSI
     if(!await new Promise(k=>{ a.onloadedmetadata=()=>k(true); a.onerror=()=>k(false); setTimeout(()=>k(a.readyState>0),8000); })) return;
     a.onplaying=()=>{ if(this.m===m){ this.tocando=true; Som.toca(null); $('#dica').hidden=true; } }; a.onpause=()=>{ if(this.m===m) this.tocando=false; }; a.onended=()=>{ if(this.m===m&&this.quer&&m===MUSICA) this.toca(m); };
     m.audio={ el:a, playVideo:()=>a.play().catch(()=>{}), pauseVideo:()=>a.pause(), seekTo:s=>{ a.currentTime=s; }, getCurrentTime:()=>a.currentTime, getPlayerState:()=>a.paused?2:1, setVolume:v=>{ a.volume=v/100; }, mute:()=>{ a.muted=true; }, unMute:()=>{ a.muted=false; } };
-    if(m===MUSICA) m.inicio=LOCAL.inicio1; else { m.inicio=LOCAL.inicio2; m.isYou=LOCAL.isYou; LEGENDA.forEach((l,i)=>{ l.t=LOCAL.t[i]??l.t; }); if(casa) await legendaLocal(); } },
+    if(m===MUSICA) m.inicio=LOCAL.inicio1; else { m.inicio=LOCAL.inicio2; m.isYou=LOCAL.isYou; LEGENDA.forEach((l,i)=>{ l.t=LOCAL.t[i]??l.t; }); await legendaLocal(casa); } },
   busca(){ return this.b||(this.b=Promise.all([this.procura(MUSICA,'voz01'),this.procura(MUSICA2,'voz02')]).catch(()=>{})); },
   // o iPhone só deixa tocar depois um áudio que já foi acionado num toque
   libera(){ for(const m of [MUSICA,MUSICA2]) if(m.audio){ const a=m.audio.el; if(a.paused&&!a.solto){ a.solto=1; a.muted=true; const q=a.play(); a.pause(); a.muted=Som.mudo; q&&q.catch(()=>{}); } } },
@@ -113,11 +113,11 @@ const Yt={ yp:null,yok:false,tocando:false,quer:false,erro:false,m:MUSICA,v:MUSI
   olha(){ if(!this.pronto||!this.quer) return; const s=this.p.getCurrentTime(), a=agora(); if(s!==this.us&&this.p.getPlayerState()!==1){ if(this.us!==undefined&&s>0) this.anda=a; } this.us=s; this.anuncio=!this.tocando&&a-(this.anda||-9)<3; $('#dica').textContent=this.anuncio?'A música já vai começar... ♥':this.m.audio?'Toque na tela pra ouvir ♪':'Toque no ▶ do vídeo pra tocar'; },
   para(){ this.quer=false; if(this.pronto) this.p.pauseVideo(); } };
 
-// No computador: lê musicas/legenda.txt (tempo hh:mm:ss:quadro, depois linhas em português e inglês)
+// Lê voz/legenda.txt (ou musicas/legenda.txt no computador), usada junto com a voz02 (tempo hh:mm:ss:quadro, depois linhas em português e inglês)
 function leLegenda(x){ const B=[]; for(const l of x.replace(/^\uFEFF/,'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean)){ const m=l.match(/^(\d+):(\d+):(\d+)[:;.,](\d+)$/); if(m) B.push({t:+m[1]*3600+ +m[2]*60+ +m[3]+ +m[4]/30,l:[]}); else if(B.length) B[B.length-1].l.push(l); }
   const R=[]; B.forEach((b,i)=>{ const n=Math.ceil(b.l.length/2), fim=B[i+1]?B[i+1].t:b.t+4; for(let k=0;k<n;k++) R.push({t:b.t+(fim-b.t)*k/n,pt:b.l[k*2],en:b.l[k*2+1]||''}); }); return R; }
-async function legendaLocal(){
-  try{ const r=await fetch('musicas/legenda.txt',{cache:'no-store'}); if(!r.ok) return; const L=leLegenda(await r.text()); if(L.length){ LEGENDA.splice(0,LEGENDA.length,...L); MUSICA2.isYou=L[L.length-1].t; } }catch(e){} }
+async function legendaLocal(casa){ for(const u of casa?['musicas/legenda.txt','voz/legenda.txt']:['voz/legenda.txt']) try{ const r=await fetch(u,{cache:'no-cache'}); if(!r.ok) continue; const L=leLegenda(await r.text());
+  if(L.length){ LEGENDA.splice(0,LEGENDA.length,...L); MUSICA2.isYou=L[L.length-1].t; return; } }catch(e){} }
 
 // ---------- motor das cenas ----------
 let n=0,t0=0,evs=0,letras=0,trans=null,congela=null,ult=0; const agora=()=>performance.now()/1000;
