@@ -18,7 +18,11 @@ const CARTA = [
   ["p", "E nesse Natal (por mais que seja crente), meu desejo é exatamente o que fala nessa música..."]
 ];
 // ====== FINAL ======
-const FINAL = { foto: "Meu maior presente é você", amor: "Te amo demultiplos" };
+const FINAL = { foto: "Meu maior presente é você", amor: "Te amo de múltiplos",
+  pedido: "Coloque sua chave Pix pra eu abençoar ela",
+  // cada parte da bênção aparece junto com um movimento da mão
+  bencao: ["Deus, abençoa essa chave Pix", "em nome do Pai,", "do Filho", "e do Espírito Santo, amém!"],
+  pronto: "Pronto, tá abençoada 🙌" };
 // ====== MÚSICAS (YouTube): vídeo e segundo em que começa ======
 const MUSICA  = { video: "TDVlDUAIz5k", reserva: ["8Gl9h5FZdxk"], inicio: 14 };
 const MUSICA2 = { video: "Bx_SVWnK_Ro", reserva: ["YWc4UD8xU5o", "KAFnkKl9whY"], inicio: 5, isYou: 45.5 };

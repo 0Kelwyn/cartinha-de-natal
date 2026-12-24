@@ -52,7 +52,17 @@ h1{position:absolute;left:0;right:0;top:calc(36*var(--s));font-size:calc(31*var(
 .pola.um{width:calc(176*var(--s));padding:calc(8*var(--s)) calc(8*var(--s)) calc(10*var(--s))}.pola.um img{max-height:calc(206*var(--s))}
 .pola b{display:block;text-align:center;font-family:'Patrick Hand',cursive;font-weight:400;font-size:calc(17*var(--s));line-height:1.1;color:#a81e3c;padding-top:calc(8*var(--s))}
 #amor{position:absolute;left:0;right:0;bottom:calc(52*var(--s));text-align:center;font-size:calc(21*var(--s));font-weight:600;color:#ffe9a8;text-shadow:0 0 calc(8*var(--s)) #ff6a8a,0 calc(2*var(--s)) 0 #5a1440;animation:sobe .9s ease-out}
-#denovo{position:absolute;left:50%;translate:-50% 0;bottom:calc(14*var(--s));font-size:calc(11*var(--s))}
+#pix{position:absolute;inset:0;cursor:default}
+#pform{position:absolute;left:calc(16*var(--s));right:calc(16*var(--s));top:calc(70*var(--s));padding:calc(14*var(--s));display:grid;gap:calc(9*var(--s));text-align:center}
+#pform label{font-size:calc(16*var(--s));line-height:1.2}#pform small{font-family:'Patrick Hand',sans-serif;font-size:max(14px,calc(9.5*var(--s)))}#pform .bt{justify-self:center}
+#pinput{width:100%;font-family:'Patrick Hand',sans-serif;font-size:max(16px,calc(13*var(--s)));padding:calc(7*var(--s));border:calc(1.5*var(--s)) solid #8a4a22;border-radius:0;background:#fffaf0;color:#4a2414;text-align:center;user-select:text;-webkit-user-select:text}
+#pcartao{position:absolute;left:calc(40*var(--s));right:calc(40*var(--s));top:calc(170*var(--s));padding:calc(11*var(--s)) calc(8*var(--s));text-align:center;transition:box-shadow .8s,background .8s}
+#pcartao small{display:block;font-size:calc(9*var(--s));color:#8a4a22}#pchave{font-size:calc(14*var(--s));overflow-wrap:anywhere}
+#pcartao.ok{background:#fff3b8;box-shadow:0 0 0 calc(1.5*var(--s)) #b8862a,0 0 calc(34*var(--s)) calc(10*var(--s)) #ffe27a}
+#mao{position:absolute;left:50%;top:calc(190*var(--s));width:calc(60*var(--s));height:calc(84*var(--s));margin:calc(-42*var(--s)) 0 0 calc(-30*var(--s));image-rendering:pixelated;transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .6s;filter:drop-shadow(0 0 calc(7*var(--s)) #ffe9a8)}
+#mao.centro{transform:translateY(calc(74*var(--s)))}#mao.dir{transform:translateX(calc(84*var(--s))) rotate(10deg)}#mao.esq{transform:translateX(calc(-84*var(--s))) rotate(-10deg)}#mao.cima{transform:translateY(calc(-66*var(--s)))}#mao.fim{opacity:0}
+#pfrase{position:absolute;left:calc(14*var(--s));right:calc(14*var(--s));top:calc(56*var(--s));text-align:center;font-size:calc(18*var(--s));line-height:1.2;color:#ffe9a8;text-shadow:0 0 calc(7*var(--s)) #ff9a6a,0 calc(1.5*var(--s)) 0 #3a1a5a}
+#segue,#denovo{position:absolute;left:50%;translate:-50% 0;bottom:calc(14*var(--s));font-size:calc(11*var(--s))}
 #carregando{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff6dc;background:#1a1030;font-size:18px;z-index:9}
 @media (prefers-reduced-motion:reduce){#seta,#papel{animation:none}}
 </style></head><body>
@@ -63,7 +73,10 @@ h1{position:absolute;left:0;right:0;top:calc(36*var(--s));font-size:calc(31*var(
 <div id="dica" class="madeira" hidden>Toque no ▶ do vídeo pra tocar</div>
 <button id="botao" class="bt" hidden>Abrir carta</button>
 <article id="papel" hidden><div id="cx"></div><button id="continua" class="bt">Continuar</button></article>
-<section id="final" hidden><div id="ceu" aria-live="polite"><div id="en" lang="en"></div><div id="pt"></div></div><div id="pol"></div><div id="amor" hidden></div><button id="denovo" class="bt" hidden>Ver de novo</button></section>
+<section id="final" hidden><div id="ceu" aria-live="polite"><div id="en" lang="en"></div><div id="pt"></div></div><div id="pol"></div><div id="amor" hidden></div><button id="segue" class="bt" hidden>Continuar</button>
+<div id="pix" hidden><form id="pform" class="madeira" autocomplete="off"><label id="ppedido" for="pinput"></label><input id="pinput" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sua chave Pix"><small>Fica só aqui na tela, não é salva nem enviada.</small><button class="bt">Abençoar</button></form>
+<div id="pbencao" hidden><div id="pcartao" class="madeira"><small>Chave Pix</small><span id="pchave"></span></div><canvas id="mao" class="centro" aria-hidden="true"></canvas></div><p id="pfrase" aria-live="polite" hidden></p></div>
+<button id="denovo" class="bt" hidden>Ver de novo</button></section>
 <button id="som" class="madeira" aria-label="Desligar ou ligar o som" aria-pressed="false">♪</button>
 <div id="carregando">Carregando...</div></main>
 <script src="carta.js"></script><script src="legenda.js"></script><script src="fotos.js"></script><script src="js/pixel.js"></script><script src="js/cenarios.js"></script><script src="js/som.js"></script><script src="js/jogo.js"></script>
