@@ -29,5 +29,5 @@ const MUSICA  = { arquivo: "musicas/01.mp4", video: "TDVlDUAIz5k", reserva: ["8G
 const MUSICA2 = { arquivo: "musicas/02.mp4", video: "Bx_SVWnK_Ro", reserva: ["YWc4UD8xU5o", "KAFnkKl9whY"], inicio: 5, isYou: 45.5 };
 // ====== SUA VOZ ======
 // Coloque voz01 (estrada) e voz02 (final) na pasta voz/, em .mp3 ou .m4a. O jogo usa sozinho no lugar do YouTube.
-// inicio = segundo em que começa | isYou = segundo em que as polaroides sobem | t = segundo de cada frase do céu
-const LOCAL = { inicio1: 0, inicio2: 0, isYou: 36.3, t: [1, 7.2, 14, 20.7, 26.7, 29.9, 33.4, 36.3] };
+// inicio = segundo em que começa | isYou = segundo em que as polaroides sobem | os tempos das frases do céu ficam em legenda.js
+const LOCAL = { inicio1: 0, inicio2: 0, isYou: 36.3, t: [] };
