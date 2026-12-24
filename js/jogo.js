@@ -75,11 +75,11 @@ const CENAS=[
 const Fim={ seg:0,
   prepara(){ const c=$('#pol'); if(this.ok) return; this.ok=true; const f=(FOTOS.length?FOTOS:['']).map(x=>x?'polaroides/'+x:''); let r=f.slice(1); while(r.length&&r.length<9) r=r.concat(f.slice(1)); this.pas=r.map(s=>this.faz(s,c)); this.um=this.faz(f[0],c); this.um.classList.add('um'); const l=document.createElement('b'); l.textContent=FINAL.foto; this.um.append(l); $('#amor').textContent=FINAL.amor; },
   faz(s,c){ const d=document.createElement('div'); d.className='pola'; if(s){ const i=new Image(); i.src=s; i.alt=''; d.append(i); } else { const k=document.createElement('canvas'); k.width=k.height=110; const x=k.getContext('2d'); x.drawImage(fundo('praia',FUNDO.praia),-65,-215); P(x,'abraco',55,108,1); d.append(k); } c.append(d); return d; },
-  comeca(){ this.prepara(); this.seg=0; this.base=null; this.lin=-1; this.vol=100; this.acabou=false; this.livre=false; $('#final').hidden=false; $('#final').className=''; for(const q of ['#amor','#denovo','#segue','#pix']) $(q).hidden=true; $('#pol').hidden=false; this.pix=0; $('#ceu').className=''; for(const d of [...this.pas,this.um]) d.style.opacity=0; Yt.toca(MUSICA2); },
+  comeca(){ this.prepara(); this.seg=0; this.ta=0; this.base=null; this.lin=-1; this.vol=100; this.acabou=false; this.livre=false; $('#final').hidden=false; $('#final').className=''; for(const q of ['#amor','#denovo','#segue','#pix']) $(q).hidden=true; $('#pol').hidden=false; this.pix=0; $('#ceu').className=''; for(const d of [...this.pas,this.um]) d.style.opacity=0; Yt.toca(MUSICA2); },
   relogio(t){ const a=agora(); if(this.livre) return MUSICA2.inicio+a-this.livre; // sem vídeo: segue sozinho
     if(Yt.tocando&&Yt.v===MUSICA2.video){ const s=Yt.p.getCurrentTime(); if(!this.base||Math.abs(this.base[0]+a-this.base[1]-s)>.35) this.base=[s,a]; return this.base[0]+a-this.base[1]; }
-    if(this.acabou) return this.seg+(a-this.ua); if(!this.base&&(Yt.erro||t>25)){ this.livre=a; Som.toca('noite'); $('#dica').hidden=true; } if(this.base) this.base=[this.seg,a]; return this.seg||MUSICA2.inicio; },
-  passo(t){ if(this.pix) return; const s=this.seg=this.relogio(t); this.ua=agora();
+    if(this.acabou) return this.seg+(a-this.ua); if(Yt.anuncio) this.ta=t; if(!this.base&&(Yt.erro||t-(this.ta||0)>25)){ this.livre=a; Som.toca('noite'); $('#dica').hidden=true; } if(this.base) this.base=[this.seg,a]; return this.seg||MUSICA2.inicio; },
+  passo(t){ if(this.pix) return; if(!this.acabou) $('#radio').className=this.base||this.livre?'mini baixo':'cel'; const s=this.seg=this.relogio(t); this.ua=agora();
     let k=-1; LEGENDA.forEach((l,i)=>{ if(s>=l.t) k=i; }); const u=s-MUSICA2.isYou, n=this.pas.length, viaja=3.6, D=n?clamp(n*.42,4,12):.8;
     if(k!==this.lin){ this.lin=k; const c=$('#ceu'); c.className=''; setTimeout(()=>{ if(this.lin!==k||k<0) return; $('#en').textContent=LEGENDA[k].en; $('#pt').textContent=LEGENDA[k].pt; c.className=(LEGENDA[k].en?'duas ':'')+'on'+(k===LEGENDA.length-1?' voce':''); },k?260:0); }
     if(u>D+.6) $('#ceu').className=''; if(u<0) return; const H=palco.clientHeight, L=palco.clientWidth;
@@ -93,6 +93,8 @@ const Yt={ p:null,tocando:false,quer:false,pronto:false,m:MUSICA,v:MUSICA.video,
   cria(){ if(this.s) return; window.onYouTubeIframeAPIReady=()=>{ this.p=new YT.Player('yt',{videoId:MUSICA.video,playerVars:{start:MUSICA.inicio,playsinline:1,rel:0,controls:1,fs:0},events:{onReady:()=>{ this.pronto=true; if(this.quer) this.toca(this.m); },onStateChange:e=>{ const era=this.tocando; this.tocando=e.data===1||(e.data===3&&era); if(e.data===1){ Som.toca(null); $('#dica').hidden=true; } if(e.data===0&&this.quer) this.toca(this.m); },onError:()=>{ const r=this.m.reserva&&this.m.reserva.shift(); if(r){ this.m.video=r; if(this.quer) this.toca(this.m); else { this.v=r; this.p.cueVideoById({videoId:r,startSeconds:this.m.inicio}); } return; } this.erro=true; $('#dica').hidden=true; }}}); };
     this.s=document.createElement('script'); this.s.src='https://www.youtube.com/iframe_api'; document.head.append(this.s); },
   toca(m=MUSICA){ this.quer=true; this.m=m; if(this.pronto){ if(this.v!==m.video){ this.tocando=false; this.erro=false; this.v=m.video; this.p.loadVideoById({videoId:m.video,startSeconds:m.inicio}); } else { this.p.seekTo(m.inicio,true); this.p.playVideo(); } this.p.setVolume(100); if(Som.mudo) this.p.mute(); } setTimeout(()=>{ if(this.quer&&!this.tocando&&!this.erro&&this.m===m&&(CENAS[n].cel||CENAS[n].final)) $('#dica').hidden=false; },3500); },
+  // durante um anúncio o tempo anda, mas o vídeo ainda não está "tocando"
+  olha(){ if(!this.pronto||!this.quer) return; const s=this.p.getCurrentTime(), a=agora(); if(s!==this.us&&this.p.getPlayerState()!==1){ if(this.us!==undefined&&s>0) this.anda=a; } this.us=s; this.anuncio=!this.tocando&&a-(this.anda||-9)<3; $('#dica').textContent=this.anuncio?'A música já vai começar... ♥':'Toque no ▶ do vídeo pra tocar'; },
   para(){ this.quer=false; if(this.pronto) this.p.pauseVideo(); } };
 
 // ---------- motor das cenas ----------
@@ -114,7 +116,7 @@ function quadro(){ requestAnimationFrame(quadro); const a=agora(); if(a-ult<1/40
   if(trans){ const u=(a-trans.t)/.45, r=u<1?(1-suave(clamp(u)))*280:suave(clamp(u-1.1))*280; if(u>=1&&!trans.m){ trans.m=true; entra(trans.k); CENAS[n].des(G,0); } if(trans.m) t0=Math.max(t0,a-.25*clamp(u-1)); G.fillStyle='#0d0818'; G.beginPath(); G.rect(0,0,W,H); G.arc(...trans.f,Math.max(0,r),0,7,true); G.fill(); if(u>2.1) trans=null; }
 }
 function ajusta(){ if(document.activeElement===$('#pinput')) return; const w=innerWidth,h=innerHeight,s=Math.min(w/W,h/400), vis=Math.min(H,h/s); palco.style.width=W*s+'px'; palco.style.height=vis*s+'px'; palco.style.setProperty('--s',s+'px'); }
-addEventListener('resize',ajusta); $('#pinput').addEventListener('blur',()=>setTimeout(ajusta,300)); ajusta();
+setInterval(()=>Yt.olha(),700); addEventListener('resize',ajusta); $('#pinput').addEventListener('blur',()=>setTimeout(ajusta,300)); ajusta();
 palco.addEventListener('click',e=>{ if(!e.target.closest('button,#papel,#radio')) avanca(); });
 addEventListener('keydown',e=>{ if((e.key===' '||e.key==='Enter')&&!/BUTTON|INPUT/.test(e.target.tagName)){ e.preventDefault(); avanca(); } });
 $('#comecar').onclick=()=>{ Som.liga(); Yt.cria(); Som.fx('clique'); vai(1); };
