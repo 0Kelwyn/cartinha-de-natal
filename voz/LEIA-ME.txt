@@ -1,0 +1,6 @@
+Coloque aqui as suas gravações:
+
+voz01.mp3  ou  voz01.m4a   -> toca na estrada
+voz02.mp3  ou  voz02.m4a   -> toca no final
+
+Tudo em letra minúscula. Os tempos ficam em carta.js (LOCAL).

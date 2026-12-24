@@ -5,3 +5,4 @@ musicas/
 *.m4a
 *.mp4
 Abrir jogo.bat
+!voz/*
