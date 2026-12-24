@@ -1,11 +1,24 @@
-// ====== EDITE AQUI ======
-const CARTA = {
-  titulo: "Meu amor,",
-  // cada linha entre aspas é um parágrafo
-  texto: [
-    "(o texto da sua carta vai aqui)"
-  ],
-  assinatura: ""
-};
-// Música do celular: vídeo oficial no YouTube e o segundo em que começa
-const MUSICA = { video: "TDVlDUAIz5k", inicio: 14 };
+// ====== A CARTA ======
+// h = título | p = parágrafo | i = item com coraçãozinho | s = subtítulo | d = frase em destaque
+const CARTA = [
+  ["h", "Nosso primeiro Natal juntos, mas separados."],
+  ["p", "E a primeira vez que fico tanto tempo sem te ver."],
+  ["p", "É engraçado que, em certos momentos, me pego te procurando, e que em pequenas coisas vejo o quanto te amo e o quanto vc é importante pra mim:"],
+  ["i", "Como na igreja, sentado no banco, escutando a pregação, me vejo olhando em direção ao banheiro, esperando vc voltar e sentar do meu lado."],
+  ["i", "Na lição, esperando vc zoar alguém quando fala alguma coisa errada."],
+  ["s", "Sinto falta..."],
+  ["i", "Das nossas lutinhas de capoeira de manco."],
+  ["i", "De fazer alguma coisa em casa e um encher o saco do outro, vc pegando na minha bunda, e depois sairmos correndo um atrás do outro."],
+  ["p", "Vivemos em uma eterna série de comédia romântica."],
+  ["i", "Falta do seu carinho na minha barba, do seu cheiro (sem ser do seu pum, lgc, esse pode deixar aí KASKASA), do seu abraço..."],
+  ["d", "E o mais importante: sinto falta de vc por completo!!"],
+  ["p", "É nessas coisas que vejo com quem quero passar o resto da vida, se divertindo e enchendo o saco kakskak"],
+  ["p", "Mas não fico triste, porque sei que está se divertindo, e a viagem, por mais que cheia de presepadas e caganeiras, está sendo muito boa."],
+  ["d", "Se vc está feliz, eu estou feliz²"],
+  ["p", "E nesse Natal (por mais que seja crente), meu desejo é exatamente o que fala nessa música..."]
+];
+// ====== FINAL ======
+const FINAL = { foto: "Meu maior presente é você", amor: "Te amo demultiplos" };
+// ====== MÚSICAS (YouTube): vídeo e segundo em que começa ======
+const MUSICA  = { video: "TDVlDUAIz5k", reserva: ["8Gl9h5FZdxk"], inicio: 14 };
+const MUSICA2 = { video: "Bx_SVWnK_Ro", reserva: ["YWc4UD8xU5o", "KAFnkKl9whY"], inicio: 5, isYou: 45.5 };

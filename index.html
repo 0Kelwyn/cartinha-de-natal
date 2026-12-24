@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Uma cartinha de Natal</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1a1030">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'><path fill='%23e8364f' d='M1 1h3v1h1V1h3v1h1v3H8v1H7v1H6v1H5v1H4V8H3V7H2V6H1V5H0V2h1z'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Patrick+Hand&display=swap">
 <style>
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;background:#1a1030;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -23,15 +23,36 @@ h1{position:absolute;left:0;right:0;top:calc(36*var(--s));font-size:calc(31*var(
 #comecar{position:absolute;left:50%;translate:-50% 0;bottom:calc(32*var(--s))}
 #som{position:absolute;left:calc(6*var(--s));top:calc(6*var(--s));width:max(40px,calc(22*var(--s)));height:max(40px,calc(22*var(--s)));padding:0;font-size:calc(12*var(--s));display:grid;place-items:center;z-index:5}
 #som.mudo::after{content:'';position:absolute;width:70%;height:calc(2*var(--s));background:#d0323f;rotate:-45deg}
-#radio{position:absolute;left:calc(53*var(--s));bottom:calc(218*var(--s));width:calc(134*var(--s));height:calc(130*var(--s));visibility:hidden;background:#000;transform-origin:100% 0}
+#radio{position:absolute;left:calc(53*var(--s));bottom:calc(218*var(--s));width:calc(134*var(--s));height:calc(130*var(--s));visibility:hidden;background:#000;z-index:3;transform-origin:100% 0}
 #radio iframe,#yt{width:100%;height:100%;border:0;display:block}
 #radio.cel{visibility:visible}
 #radio.mini{visibility:visible;left:auto;right:calc(6*var(--s));bottom:auto;top:calc(6*var(--s));transform:scale(.42);outline:calc(5*var(--s)) solid #15161c}
-#dica{position:absolute;left:50%;translate:-50% 0;bottom:calc(96*var(--s));padding:calc(4*var(--s)) calc(8*var(--s));font-size:calc(11*var(--s));white-space:nowrap}
+#radio.baixo{top:auto;bottom:calc(6*var(--s));transform-origin:100% 100%}
+#radio.baixo~#dica{bottom:calc(72*var(--s))}
+#dica{z-index:4;position:absolute;left:50%;translate:-50% 0;bottom:calc(96*var(--s));padding:calc(4*var(--s)) calc(8*var(--s));font-size:calc(11*var(--s));white-space:nowrap}
 #papel{position:absolute;inset:calc(26*var(--s)) calc(14*var(--s)) calc(20*var(--s));background:#fffaf0;border:calc(2*var(--s)) solid #c9a878;box-shadow:0 0 0 calc(1.5*var(--s)) #6d4630;padding:calc(18*var(--s)) calc(16*var(--s));overflow:auto;cursor:auto;user-select:text;-webkit-user-select:text;font-size:calc(12.5*var(--s));line-height:1.5;animation:sobe .5s ease-out}
 @keyframes sobe{from{transform:translateY(40%);opacity:0}}
-#papel h2{font-size:calc(17*var(--s));color:#c22a48;margin-bottom:calc(8*var(--s))}#papel p{margin-bottom:calc(9*var(--s))}#ca{text-align:right;color:#c22a48;white-space:pre-line}
-#denovo{display:block;margin:calc(14*var(--s)) auto 0;font-size:calc(11*var(--s))}
+#cx{font-family:'Patrick Hand',ui-rounded,'Segoe UI',sans-serif;color:#4a3026;font-size:max(18px,calc(12*var(--s)));line-height:1.45}
+#cx>*{margin-bottom:.8em;text-wrap:pretty}
+.c-h{font-family:'Pixelify Sans',monospace;font-size:1.4em;line-height:1.15;color:#c22a48;text-align:center;padding-bottom:.6em;border-bottom:calc(1*var(--s)) dashed #d8b98a}
+.c-s{font-family:'Pixelify Sans',monospace;font-size:1.2em;color:#c22a48;margin-top:1.2em}
+.c-i{position:relative;padding-left:1.4em}.c-i::before{content:'♥';position:absolute;left:0;color:#e8485c}
+.c-d{font-size:1.18em;line-height:1.3;color:#a81e3c;text-align:center;background:#ffe9e4;padding:.6em .7em}
+#continua{display:block;margin:calc(12*var(--s)) auto calc(6*var(--s));font-size:calc(13*var(--s))}
+#final{position:absolute;inset:0;overflow:hidden;cursor:default}
+#final::before{content:'';position:absolute;inset:0;background:#0b0a24;opacity:0;transition:opacity 1.8s}#final.escuro::before{opacity:.6}
+#ceu{position:absolute;left:calc(12*var(--s));right:calc(12*var(--s));top:calc(96*var(--s));text-align:center;color:#fff;opacity:0;transform:translateY(calc(7*var(--s)));transition:opacity .25s,transform .25s;text-wrap:balance}
+#ceu.on{opacity:1;transform:none;transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.3,1)}
+#en{font-size:calc(19*var(--s));line-height:1.15;font-weight:600;color:#ffe9a8;text-shadow:0 0 calc(7*var(--s)) #ff9a6a,0 calc(1.5*var(--s)) 0 #3a1a5a}
+#pt{font-size:calc(19*var(--s));line-height:1.2;text-shadow:0 0 calc(7*var(--s)) #b07aff,0 calc(1.5*var(--s)) 0 #3a1a5a}
+#ceu.duas #pt{font-family:'Patrick Hand',sans-serif;font-size:calc(15*var(--s));margin-top:calc(6*var(--s));color:#e6dcff}
+#ceu.voce #en{font-size:calc(38*var(--s))}#ceu.voce #pt{font-size:calc(22*var(--s))}
+.pola{position:absolute;left:0;top:0;width:calc(98*var(--s));background:#fdf8ec;padding:calc(5*var(--s)) calc(5*var(--s)) calc(17*var(--s));box-shadow:0 calc(3*var(--s)) calc(9*var(--s)) rgba(5,3,25,.5);opacity:0;will-change:transform}
+.pola img,.pola canvas{display:block;width:100%;max-height:calc(122*var(--s));object-fit:cover;image-rendering:auto}.pola canvas{image-rendering:pixelated}
+.pola.um{width:calc(176*var(--s));padding:calc(8*var(--s)) calc(8*var(--s)) calc(10*var(--s))}.pola.um img{max-height:calc(206*var(--s))}
+.pola b{display:block;text-align:center;font-family:'Patrick Hand',cursive;font-weight:400;font-size:calc(17*var(--s));line-height:1.1;color:#a81e3c;padding-top:calc(8*var(--s))}
+#amor{position:absolute;left:0;right:0;bottom:calc(52*var(--s));text-align:center;font-size:calc(21*var(--s));font-weight:600;color:#ffe9a8;text-shadow:0 0 calc(8*var(--s)) #ff6a8a,0 calc(2*var(--s)) 0 #5a1440;animation:sobe .9s ease-out}
+#denovo{position:absolute;left:50%;translate:-50% 0;bottom:calc(14*var(--s));font-size:calc(11*var(--s))}
 #carregando{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff6dc;background:#1a1030;font-size:18px;z-index:9}
 @media (prefers-reduced-motion:reduce){#seta,#papel{animation:none}}
 </style></head><body>
@@ -41,8 +62,9 @@ h1{position:absolute;left:0;right:0;top:calc(36*var(--s));font-size:calc(31*var(
 <div id="caixa" class="madeira" aria-live="polite" hidden><div id="texto"></div><span id="seta" hidden>▼</span></div>
 <div id="dica" class="madeira" hidden>Toque no ▶ do vídeo pra tocar</div>
 <button id="botao" class="bt" hidden>Abrir carta</button>
-<article id="papel" hidden><h2 id="ct"></h2><div id="cx"></div><p id="ca"></p><button id="denovo" class="bt">Ver de novo</button></article>
+<article id="papel" hidden><div id="cx"></div><button id="continua" class="bt">Continuar</button></article>
+<section id="final" hidden><div id="ceu" aria-live="polite"><div id="en" lang="en"></div><div id="pt"></div></div><div id="pol"></div><div id="amor" hidden></div><button id="denovo" class="bt" hidden>Ver de novo</button></section>
 <button id="som" class="madeira" aria-label="Desligar ou ligar o som" aria-pressed="false">♪</button>
 <div id="carregando">Carregando...</div></main>
-<script src="carta.js"></script><script src="js/pixel.js"></script><script src="js/cenarios.js"></script><script src="js/som.js"></script><script src="js/jogo.js"></script>
+<script src="carta.js"></script><script src="legenda.js"></script><script src="fotos.js"></script><script src="js/pixel.js"></script><script src="js/cenarios.js"></script><script src="js/som.js"></script><script src="js/jogo.js"></script>
 </body></html>
