@@ -95,7 +95,7 @@ const Yt={ p:null,tocando:false,quer:false,pronto:false,m:MUSICA,v:MUSICA.video,
   async cria(){ if(this.s||this.local) return;
     if(/^(localhost|127\.0\.0\.1|)$/.test(location.hostname)){ const L=[MUSICA,MUSICA2].map(m=>{ const a=new Audio(); a.preload='auto'; if(location.protocol==='file:') a.src=m.arquivo; else fetch(m.arquivo).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{ a.src=URL.createObjectURL(b); }).catch(()=>a.dispatchEvent(new Event('error'))); return a; }); // carregado inteiro, para poder começar no meio
       const ok=await Promise.all(L.map(a=>new Promise(k=>{ a.onloadedmetadata=()=>k(true); a.onerror=()=>k(false); setTimeout(()=>k(a.readyState>0),4000); })));
-      if(ok.every(Boolean)){ this.local=true; const eu=this; let a=L[0]; for(const x of L){ x.onplaying=()=>{ if(x===a){ eu.tocando=true; Som.toca(null); $('#dica').hidden=true; } }; x.onpause=()=>{ if(x===a) eu.tocando=false; }; x.onended=()=>{ if(x===a&&eu.quer) eu.toca(eu.m); }; }
+      if(ok.every(Boolean)){ this.local=true; await legendaLocal(); const eu=this; let a=L[0]; for(const x of L){ x.onplaying=()=>{ if(x===a){ eu.tocando=true; Som.toca(null); $('#dica').hidden=true; } }; x.onpause=()=>{ if(x===a) eu.tocando=false; }; x.onended=()=>{ if(x===a&&eu.quer) eu.toca(eu.m); }; }
         this.p={ playVideo:()=>a.play().catch(()=>{}), pauseVideo:()=>a.pause(), seekTo:s=>{ a.currentTime=s; }, getCurrentTime:()=>a.currentTime, getPlayerState:()=>a.paused?2:1, setVolume:v=>{ a.volume=v/100; }, mute:()=>L.forEach(x=>x.muted=true), unMute:()=>L.forEach(x=>x.muted=false), loadVideoById:()=>{ a.pause(); a=eu.m===MUSICA2?L[1]:L[0]; a.currentTime=eu.m.inicio; a.play().catch(()=>{}); } };
         palco.classList.add('local'); this.pronto=true; if(this.quer) this.toca(this.m); return; } }
     if(this.s) return; window.onYouTubeIframeAPIReady=()=>{ this.p=new YT.Player('yt',{videoId:MUSICA.video,playerVars:{start:MUSICA.inicio,playsinline:1,rel:0,controls:1,fs:0},events:{onReady:()=>{ this.pronto=true; if(this.quer) this.toca(this.m); },onStateChange:e=>{ const era=this.tocando; this.tocando=e.data===1||(e.data===3&&era); if(e.data===1){ Som.toca(null); $('#dica').hidden=true; } if(e.data===0&&this.quer) this.toca(this.m); },onError:()=>{ const r=this.m.reserva&&this.m.reserva.shift(); if(r){ this.m.video=r; if(this.quer) this.toca(this.m); else { this.v=r; this.p.cueVideoById({videoId:r,startSeconds:this.m.inicio}); } return; } this.erro=true; $('#dica').hidden=true; }}}); };
@@ -104,6 +104,12 @@ const Yt={ p:null,tocando:false,quer:false,pronto:false,m:MUSICA,v:MUSICA.video,
   // durante um anúncio o tempo anda, mas o vídeo ainda não está "tocando"
   olha(){ if(!this.pronto||!this.quer) return; const s=this.p.getCurrentTime(), a=agora(); if(s!==this.us&&this.p.getPlayerState()!==1){ if(this.us!==undefined&&s>0) this.anda=a; } this.us=s; this.anuncio=!this.tocando&&a-(this.anda||-9)<3; $('#dica').textContent=this.anuncio?'A música já vai começar... ♥':'Toque no ▶ do vídeo pra tocar'; },
   para(){ this.quer=false; if(this.pronto) this.p.pauseVideo(); } };
+
+// No computador: lê musicas/legenda.txt (tempo hh:mm:ss:quadro, depois linhas em português e inglês)
+function leLegenda(x){ const B=[]; for(const l of x.replace(/^\uFEFF/,'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean)){ const m=l.match(/^(\d+):(\d+):(\d+)[:;.,](\d+)$/); if(m) B.push({t:+m[1]*3600+ +m[2]*60+ +m[3]+ +m[4]/30,l:[]}); else if(B.length) B[B.length-1].l.push(l); }
+  const R=[]; B.forEach((b,i)=>{ const n=Math.ceil(b.l.length/2), fim=B[i+1]?B[i+1].t:b.t+4; for(let k=0;k<n;k++) R.push({t:b.t+(fim-b.t)*k/n,pt:b.l[k*2],en:b.l[k*2+1]||''}); }); return R; }
+async function legendaLocal(){ MUSICA.inicio=LOCAL.inicio1; MUSICA2.inicio=LOCAL.inicio2; MUSICA2.isYou=LOCAL.isYou; LEGENDA.forEach((l,i)=>{ l.t=LOCAL.t[i]??l.t; });
+  try{ const r=await fetch('musicas/legenda.txt',{cache:'no-store'}); if(!r.ok) return; const L=leLegenda(await r.text()); if(L.length){ LEGENDA.splice(0,LEGENDA.length,...L); MUSICA2.isYou=L[L.length-1].t; } }catch(e){} }
 
 // ---------- motor das cenas ----------
 let n=0,t0=0,evs=0,letras=0,trans=null,congela=null,ult=0; const agora=()=>performance.now()/1000;
