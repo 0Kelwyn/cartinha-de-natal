@@ -1,0 +1,25 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Sincronizar as frases</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#1c1030;color:#fff;font:18px/1.45 system-ui,sans-serif;text-align:center;padding:20px 16px}main{max-width:560px;margin:auto}h1{font-size:22px}button,a.b{display:block;width:100%;margin:12px 0;padding:16px;border:0;border-radius:12px;background:#4a3270;color:#fff;font:600 18px system-ui;text-decoration:none;cursor:pointer}#agora{background:#e2446a;font-size:30px;padding:44px 16px;touch-action:manipulation}.frase{min-height:92px;margin:14px 0}.frase b{display:block;font-size:25px;color:#ffe9a8}.frase span{color:#e6dcff}small{color:#c9b8e6}textarea{width:100%;height:210px;font:13px monospace;border-radius:10px;padding:10px}[hidden]{display:none!important}</style>
+<main><h1>Sincronizar as frases</h1>
+<section id="s0"><p>O áudio vai tocar. Aperte <b>AGORA</b> bem na hora em que cada frase começa a ser cantada.</p><button id="ini" disabled>Carregando o áudio...</button></section>
+<section id="s1" hidden><small id="cont"></small><div class="frase"><small>Próxima frase:</small><b id="en"></b><span id="pt"></span></div><button id="agora">AGORA</button><button id="volta">Errei, voltar uma frase</button></section>
+<section id="s2" hidden><div class="frase"><b id="ven"></b><span id="vpt"></span></div><button id="ver">▶ Ver como ficou</button><button id="ini2">Fazer de novo</button><p>Ficou bom? Copie, abra o legenda.js, apague tudo, cole e clique em <b>Commit changes</b>.</p><button id="copia">Copiar o legenda.js pronto</button><a class="b" target="_blank" rel="noopener" href="https://github.com/0Kelwyn/cartinha-de-natal/edit/main/legenda.js">Abrir o legenda.js no GitHub</a><textarea id="txt" readonly></textarea></section></main>
+<script>document.write('<script src="legenda.js?x='+Date.now()+'"><\/script>')</script>
+<script>
+const $=s=>document.querySelector(s), a=new Audio(), T=[]; let i=0, vendo=false;
+const ATRASO=.15; // tempo médio entre ouvir e apertar
+(async()=>{ for(const e of ['mp3','m4a','mp4','ogg','wav']){ const u='voz/voz02.'+e; try{ if(!(await fetch(u,{method:'HEAD'})).ok) continue; a.src=URL.createObjectURL(await (await fetch(u)).blob()); $('#ini').disabled=false; $('#ini').textContent='▶ Começar'; return; }catch(x){} } $('#ini').textContent='Não achei o áudio voz02'; })();
+function tela(n){ [0,1,2].forEach(k=>$('#s'+k).hidden=k!==n); }
+function mostra(){ $('#cont').textContent=`Frase ${i+1} de ${LEGENDA.length}`; $('#en').textContent=LEGENDA[i].en; $('#pt').textContent=LEGENDA[i].pt; }
+function comeca(){ vendo=false; i=0; T.length=0; tela(1); mostra(); a.currentTime=0; a.play(); }
+function fim(){ tela(2); $('#txt').value='const LEGENDA = [\n'+LEGENDA.map((l,k)=>`  { t: ${T[k]}, en: ${JSON.stringify(l.en)}, pt: ${JSON.stringify(l.pt)} }`).join(',\n')+'\n];\n'; }
+$('#ini').onclick=$('#ini2').onclick=comeca;
+$('#agora').onpointerdown=e=>{ e.preventDefault(); marca(); };
+function marca(){ if(a.paused) return; T[i]=+Math.max(0,a.currentTime-ATRASO).toFixed(2); if(++i>=LEGENDA.length){ a.pause(); fim(); } else mostra(); }
+addEventListener('keydown',e=>{ if(e.code==='Space'&&!$('#s1').hidden){ e.preventDefault(); if(!e.repeat) marca(); } });
+$('#volta').onclick=()=>{ i=Math.max(0,i-1); T.length=i; mostra(); a.currentTime=Math.max(0,i?T[i-1]+.3:0); a.play(); };
+a.onended=()=>{ if(!$('#s1').hidden){ alert('O áudio acabou antes da última frase. Vamos de novo!'); tela(0); } vendo=false; };
+$('#ver').onclick=()=>{ vendo=true; a.currentTime=0; a.play(); };
+setInterval(()=>{ if(!vendo) return; let k=-1; T.forEach((t,n)=>{ if(a.currentTime>=t) k=n; }); $('#ven').textContent=k<0?'':LEGENDA[k].en; $('#vpt').textContent=k<0?'':LEGENDA[k].pt; },40);
+$('#copia').onclick=async()=>{ try{ await navigator.clipboard.writeText($('#txt').value); }catch(e){ $('#txt').select(); document.execCommand('copy'); } $('#copia').textContent='Copiado!'; setTimeout(()=>$('#copia').textContent='Copiar o legenda.js pronto',2000); };
+</script></html>

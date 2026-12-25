@@ -78,11 +78,11 @@ const Fim={ seg:0,
   faz(s,c){ const d=document.createElement('div'); d.className='pola'; if(s){ const i=new Image(); i.src=s; i.alt=''; d.append(i); } else { const k=document.createElement('canvas'); k.width=k.height=110; const x=k.getContext('2d'); x.drawImage(fundo('praia',FUNDO.praia),-65,-215); P(x,'abraco',55,108,1); d.append(k); } c.append(d); return d; },
   comeca(){ this.prepara(); this.seg=0; this.ta=0; this.base=null; this.lin=-1; this.vol=100; this.acabou=false; this.livre=false; $('#final').hidden=false; $('#final').className=''; for(const q of ['#amor','#denovo','#segue','#pix']) $(q).hidden=true; $('#pol').hidden=false; this.pix=0; $('#ceu').className=''; for(const d of [...this.pas,this.um]) d.style.opacity=0; Yt.toca(MUSICA2); },
   relogio(t){ const a=agora(); if(this.livre) return MUSICA2.inicio+a-this.livre; // sem vídeo: segue sozinho
-    if(Yt.tocando&&Yt.m===MUSICA2){ const s=Yt.p.getCurrentTime(); if(!this.base||Math.abs(this.base[0]+a-this.base[1]-s)>.35) this.base=[s,a]; return this.base[0]+a-this.base[1]; }
+    if(Yt.tocando&&Yt.m===MUSICA2){ const s=Yt.p.getCurrentTime(); if(!this.base||Math.abs(this.base[0]+a-this.base[1]-s)>.12) this.base=[s,a]; return this.base[0]+a-this.base[1]; }
     if(this.acabou) return this.seg+(a-this.ua); if(Yt.anuncio) this.ta=t; if(!this.base&&(Yt.erro||t-(this.ta||0)>25)){ this.livre=a; Som.toca('noite'); $('#dica').hidden=true; } if(this.base) this.base=[this.seg,a]; return this.seg||MUSICA2.inicio; },
   passo(t){ if(this.pix) return; if(!this.acabou) $('#radio').className=this.base||this.livre?'mini baixo':'cel'; const s=this.seg=this.relogio(t); this.ua=agora();
-    let k=-1; LEGENDA.forEach((l,i)=>{ if(s>=l.t) k=i; }); const u=s-MUSICA2.isYou, n=this.pas.length, viaja=3.6, D=n?clamp(n*.42,4,12):.8;
-    if(k!==this.lin){ this.lin=k; const c=$('#ceu'); c.className=''; setTimeout(()=>{ if(this.lin!==k||k<0) return; $('#en').textContent=LEGENDA[k].en; $('#pt').textContent=LEGENDA[k].pt; c.className=(LEGENDA[k].en?'duas ':'')+'on'+(k===LEGENDA.length-1?' voce':''); },k?260:0); }
+    let k=-1; LEGENDA.forEach((l,i)=>{ if(s+.3>=l.t) k=i; }); /* começa um pouco antes, para estar inteira na hora */ const u=s-MUSICA2.isYou, n=this.pas.length, viaja=3.6, D=n?clamp(n*.42,4,12):.8;
+    if(k!==this.lin){ this.lin=k; const c=$('#ceu'); c.className=''; setTimeout(()=>{ if(this.lin!==k||k<0) return; $('#en').textContent=LEGENDA[k].en; $('#pt').textContent=LEGENDA[k].pt; c.className=(LEGENDA[k].en?'duas ':'')+'on'+(k===LEGENDA.length-1?' voce':''); },k?130:0); }
     if(u>D+.6) $('#ceu').className=''; if(u<0) return; const H=palco.clientHeight, L=palco.clientWidth;
     this.pas.forEach((d,i)=>{ const v=(u-i*D/n)/viaja; if(v<=0||v>=1){ d.style.opacity=0; return; } const col=[.5,.2,.8,.36,.66][i%5]; d.style.opacity=1; d.style.transform=`translate(${L*col+Math.sin(v*4+i)*L*.04}px,${lerp(H*1.32,-H*.32,v)}px) translate(-50%,-50%) rotate(${Math.sin(v*3+i*2)*9}deg)`; });
     const w=seg(u,D+(n?1.2:0),D+(n?3.4:2)); if(w>0){ const q=1-Math.pow(1-w,3); this.um.style.opacity=1; this.um.style.transform=`translate(${L/2}px,${lerp(H*1.5,H*.43,q)}px) translate(-50%,-50%) rotate(${lerp(14,-2.5,q)}deg)`; $('#final').classList.add('escuro'); }
@@ -99,7 +99,7 @@ const Yt={ yp:null,yok:false,tocando:false,quer:false,erro:false,m:MUSICA,v:MUSI
     if(!await new Promise(k=>{ a.onloadedmetadata=()=>k(true); a.onerror=()=>k(false); setTimeout(()=>k(a.readyState>0),8000); })) return;
     a.onplaying=()=>{ if(this.m===m){ this.tocando=true; Som.toca(null); $('#dica').hidden=true; } }; a.onpause=()=>{ if(this.m===m) this.tocando=false; }; a.onended=()=>{ if(this.m===m&&this.quer&&m===MUSICA) this.toca(m); };
     m.audio={ el:a, playVideo:()=>a.play().catch(()=>{}), pauseVideo:()=>a.pause(), seekTo:s=>{ a.currentTime=s; }, getCurrentTime:()=>a.currentTime, getPlayerState:()=>a.paused?2:1, setVolume:v=>{ a.volume=v/100; }, mute:()=>{ a.muted=true; }, unMute:()=>{ a.muted=false; } };
-    if(m===MUSICA) m.inicio=LOCAL.inicio1; else { m.inicio=LOCAL.inicio2; m.isYou=LOCAL.isYou; LEGENDA.forEach((l,i)=>{ l.t=LOCAL.t[i]??l.t; }); await legendaLocal(casa); } },
+    if(m===MUSICA) m.inicio=LOCAL.inicio1; else { m.inicio=LOCAL.inicio2; LEGENDA.forEach((l,i)=>{ l.t=LOCAL.t[i]??l.t; }); m.isYou=LOCAL.isYou||LEGENDA[LEGENDA.length-1].t; await legendaLocal(casa); } },
   busca(){ return this.b||(this.b=Promise.all([this.procura(MUSICA,'voz01'),this.procura(MUSICA2,'voz02')]).catch(()=>{})); },
   // o iPhone só deixa tocar depois um áudio que já foi acionado num toque
   libera(){ for(const m of [MUSICA,MUSICA2]) if(m.audio){ const a=m.audio.el; if(a.paused&&!a.solto){ a.solto=1; a.muted=true; const q=a.play(); a.pause(); a.muted=Som.mudo; q&&q.catch(()=>{}); } } },
